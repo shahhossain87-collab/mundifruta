@@ -508,7 +508,6 @@ export function selecionados() {
     "Romã",
     "Pêra Rocha",
     "Marmelo",
-    "Ameixa Roxa Nacional",
     "Maçã Royal Gala média",
     "Feijão Verde",
     "Maçaroca",

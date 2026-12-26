@@ -95,6 +95,21 @@
       "source": "/produtos/melao",
       "destination": "/produtos/melao-de-espanha",
       "permanent": true
+    },
+    {
+      "source": "/produtos/ameixa-roxa-nacional",
+      "destination": "/categorias/frutas",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/ameixa-abrunho-nacional",
+      "destination": "/categorias/frutas",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/ameixa",
+      "destination": "/categorias/frutas",
+      "permanent": true
     }
   ]
 }
