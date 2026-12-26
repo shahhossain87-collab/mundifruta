@@ -78,12 +78,12 @@
     },
     {
       "source": "/produtos/melancia-1-4",
-      "destination": "/produtos/melancia-sem-sementes",
+      "destination": "/categorias/frutas",
       "permanent": true
     },
     {
       "source": "/produtos/melancia-com-sementes",
-      "destination": "/produtos/melancia-sem-sementes",
+      "destination": "/categorias/frutas",
       "permanent": true
     },
     {
@@ -94,6 +94,66 @@
     {
       "source": "/produtos/melao",
       "destination": "/produtos/melao-de-espanha",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/melancia-sem-sementes",
+      "destination": "/categorias/frutas",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/pessego-amarelo-pequeno",
+      "destination": "/categorias/frutas",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/pessego-vermelho-medio",
+      "destination": "/categorias/frutas",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/paraguaio",
+      "destination": "/categorias/frutas",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/pessego-rosa",
+      "destination": "/categorias/frutas",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/nectarina-media",
+      "destination": "/categorias/frutas",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/nectarina-grande-premium-quality",
+      "destination": "/categorias/frutas",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/figos",
+      "destination": "/categorias/frutas",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/ameixa-roxa-nacional",
+      "destination": "/categorias/frutas",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/ameixa-abrunho-nacional",
+      "destination": "/categorias/frutas",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/ameixa",
+      "destination": "/categorias/frutas",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/cabaz-de-verao",
+      "destination": "/categorias/cabazes",
       "permanent": true
     }
   ]

@@ -24,7 +24,6 @@ export const NOTA_PESO =
   "Preço estimado com base no peso médio. O valor final pode variar conforme o peso real no momento da preparação.";
 
 const NOMES: Record<string, string> = {
-  "Nectarina grande premium quality": "Nectarina grande",
   "Kiwi Green New Zealand": "Kiwi verde",
   "Laranja África do Sul premium quality": "Laranja da África do Sul",
   "Bravo Esmolfe premium": "Bravo de Esmolfe",
@@ -106,7 +105,7 @@ export const categorias: Categoria[] = [
     key: "epoca",
     label: "Fruta da época",
     titulo: "Fruta da época",
-    intro: "Uva, dióspiro, figo, manga, clementina e romã. O que está nesta altura na loja.",
+    intro: "Uva, dióspiro, manga, clementina e romã. O que está nesta altura na loja.",
     foto: "/fotos/loja/uva-dona-maria.webp",
   },
   {
@@ -487,7 +486,6 @@ export function relacionados(produto: Product) {
 
 export function novidades() {
   const nomes = [
-    "Figo Premium",
     "Dióspiro Sharon",
     "Manga",
     "Clementina com folhas",
@@ -508,7 +506,6 @@ export function selecionados() {
     "Romã",
     "Pêra Rocha",
     "Marmelo",
-    "Ameixa Roxa Nacional",
     "Maçã Royal Gala média",
     "Feijão Verde",
     "Maçaroca",
