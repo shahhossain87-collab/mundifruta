@@ -14,6 +14,7 @@ import {
   precoLinhaCentimos,
   precoVista,
   textoEncomenda,
+  totalVisivel,
   totaisDe,
   whatsappHref,
 } from "@/lib/shop";
@@ -90,13 +91,13 @@ export function CartDrawer() {
                     return (
                       <li key={produto.id} className="border-b border-line pb-4">
                         <div className="flex gap-3">
-                          <img
+                          {produto.foto ? <img
                             src={produto.foto}
                             alt=""
                             width={72}
                             height={72}
                             className="size-16 rounded-lg bg-foam object-contain"
-                          />
+                          /> : <span className="size-16 shrink-0 rounded-lg bg-foam" aria-hidden="true" />}
                           <div className="min-w-0 flex-1">
                             <p className="font-semibold">{nomeVisivel(produto)}</p>
                             <p className="text-xs text-muted">{vista.unidade}</p>
@@ -133,7 +134,7 @@ export function CartDrawer() {
                 <div className="mb-3 space-y-1 text-sm">
                   <p className="flex justify-between gap-4">
                     <span>Subtotal estimado</span>
-                    <strong className="tabular-nums">{formatarCentimos(totais.centimos)}</strong>
+                    <strong className="tabular-nums">{totalVisivel(totais, linhas.length)}</strong>
                   </p>
                   {totais.porConfirmar ? (
                     <p className="text-xs text-muted">
