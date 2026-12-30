@@ -5,7 +5,7 @@ import { useCart, useUi } from "@/lib/cart";
 
 // Cart drawer (Radix Dialog + form) is only needed once the cart is opened: load it on demand.
 const CartDrawer = lazy(() => import("@/components/cart-drawer").then((m) => ({ default: m.CartDrawer })));
-import { formatarCentimos, LOJA, porId, precoLinhaCentimos, totaisDe, whatsappHref } from "@/lib/shop";
+import { LOJA, porId, precoLinhaCentimos, totaisDe, totalVisivel, whatsappHref } from "@/lib/shop";
 
 const NAV = [
   { href: "/produtos", label: "Produtos" },
@@ -243,7 +243,7 @@ export function Shell({ children }: { children: ReactNode }) {
             onClick={() => setCartOpen(true)}
           >
             <span>Ver carrinho · {totais.quantidade}</span>
-            <span className="tabular-nums">{formatarCentimos(totais.centimos)}</span>
+            <span className="tabular-nums">{totalVisivel(totais, linhas.length)}{totais.porConfirmar > 0 && totais.porConfirmar < linhas.length ? " + a confirmar" : ""}</span>
           </button>
         ) : null}
         {!consent ? (

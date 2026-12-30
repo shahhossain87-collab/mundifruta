@@ -132,7 +132,7 @@ const ERVAS = new Set(["Salsa", "Coentros", "Hortelã", "Agrião"]);
 export const subcategorias: Record<string, { key: string; label: string; re: RegExp }[]> = {
   frutas: [
     { key: "banana-maca-pera", label: "Banana, maçã e pera", re: /banana|maçã|maca|pêra|pera|esmolfe|marmelo/i },
-    { key: "citrinos", label: "Laranja, limão e citrinos", re: /laranja|lim(ã|a)o|lima|tangerina|clementina/i },
+    { key: "citrinos", label: "Laranja, limão e citrinos", re: /laranja|lim(ã|a)o|lima|tangerina|clementina|clemenvila/i },
     { key: "vermelhos", label: "Frutos vermelhos", re: /morango|framboesa|mirtilo|amora|cereja|rom(ã|a)/i },
     {
       key: "tropicais",
@@ -340,6 +340,7 @@ export function formatarCentimos(centimos: number) {
 
 export function pesoMedio(produto: Product) {
   return (
+    produto.preco !== "A consultar" &&
     produto.venda === "estimado" &&
     Number.isFinite(produto.pricePerKg) &&
     Number.isFinite(produto.averageWeightKg)
@@ -538,6 +539,11 @@ export function totaisDe(linhas: { produto: Product; qtd: number }[]): Totais {
   return totais;
 }
 
+export function totalVisivel(totais: Totais, linhas: number) {
+  if (linhas > 0 && totais.porConfirmar === linhas) return "A consultar";
+  return formatarCentimos(totais.centimos);
+}
+
 export function textoEncomenda(input: {
   nome: string;
   telefone: string;
@@ -564,7 +570,7 @@ export function textoEncomenda(input: {
       texto += `• *${linha.qtd}x* ${nome}${linha.produto.peso ? ` (${linha.produto.peso})` : ""} — ${linha.produto.preco} = *${subtotal}*${extra}\n`;
     }
   }
-  texto += `\n*SUBTOTAL ESTIMADO: ${formatarCentimos(totais.centimos)}*`;
+  texto += `\n*SUBTOTAL ESTIMADO: ${totalVisivel(totais, input.linhas.length)}*`;
   if (totais.porConfirmar) {
     texto += `\nNota: ${totais.porConfirmar} ${totais.porConfirmar === 1 ? "artigo tem" : "artigos têm"} preço a confirmar.`;
   }

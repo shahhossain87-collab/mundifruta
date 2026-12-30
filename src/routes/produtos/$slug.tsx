@@ -69,7 +69,7 @@ function ProdutoPage() {
     "@type": "Product",
     name: nomeVisivel(produto),
     description: descricaoProduto(produto),
-    image: absoluteUrl(produto.foto),
+    image: produto.foto ? absoluteUrl(produto.foto) : undefined,
     sku: produto.id,
     brand: { "@type": "Brand", name: "MUNDIFRUTA" },
     offers:
@@ -109,6 +109,7 @@ function ProdutoPage() {
       </nav>
       <div className="grid gap-6 md:grid-cols-2">
         <div className="aspect-square overflow-hidden rounded-lg bg-foam">
+          {produto.foto ? (
           <img
             {...imgResponsiva(produto.foto, "(min-width: 768px) 560px, 92vw")}
             alt={produto.alt || nomeVisivel(produto)}
@@ -117,6 +118,11 @@ function ProdutoPage() {
             fetchPriority="high"
             className="h-full w-full object-contain p-6"
           />
+          ) : (
+            <span className="flex h-full items-center justify-center px-3 text-center text-sm text-muted">
+              {nomeVisivel(produto)} — fotografia indisponível
+            </span>
+          )}
         </div>
         <div>
           <p className="text-sm font-semibold text-leaf">{categoria.label}</p>

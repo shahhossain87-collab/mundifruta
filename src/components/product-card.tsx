@@ -29,7 +29,7 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
         params={{ slug: product.slug }}
         className="relative block aspect-[4/3] overflow-hidden bg-white"
       >
-        {fotoOk ? (
+        {fotoOk && product.foto ? (
           <img
             {...imgResponsiva(product.foto, "(min-width: 1024px) 240px, (min-width: 640px) 33vw, 50vw")}
             alt={product.alt || nomeVisivel(product)}
